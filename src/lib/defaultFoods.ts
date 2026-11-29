@@ -1,0 +1,17 @@
+export const DEFAULT_FOODS = [
+    { name: "Paneer (Raw / Malai)", servingUnit: "100g", calories: 265, protein: 18.3, carbs: 1.2, fat: 20.8, category: "Dairy" },
+    { name: "Whole Wheat Roti / Chapati", servingUnit: "1 medium (40g)", calories: 120, protein: 3.6, carbs: 22.0, fat: 1.8, category: "Grains" },
+    { name: "Steamed White Rice", servingUnit: "1 bowl (150g)", calories: 195, protein: 4.0, carbs: 42.0, fat: 0.4, category: "Grains" },
+    { name: "Cooked Brown Rice", servingUnit: "1 bowl (150g)", calories: 168, protein: 3.9, carbs: 35.0, fat: 1.4, category: "Grains" },
+    { name: "Dal Tadka (Yellow Lentils)", servingUnit: "1 bowl (150g)", calories: 180, protein: 9.0, carbs: 24.0, fat: 5.5, category: "Protein" },
+    { name: "Boiled Whole Egg", servingUnit: "1 large (50g)", calories: 78, protein: 6.3, carbs: 0.6, fat: 5.3, category: "Protein" },
+    { name: "Egg Whites (Boiled)", servingUnit: "3 whites (100g)", calories: 52, protein: 11.0, carbs: 0.7, fat: 0.2, category: "Protein" },
+    { name: "Chicken Breast (Grilled)", servingUnit: "100g", calories: 165, protein: 31.0, carbs: 0.0, fat: 3.6, category: "Protein" },
+    { name: "Greek Yogurt / Hung Curd", servingUnit: "100g", calories: 97, protein: 9.0, carbs: 3.6, fat: 5.0, category: "Dairy" },
+    { name: "Soya Chunks (Raw weight)", servingUnit: "50g", calories: 172, protein: 26.0, carbs: 16.5, fat: 0.3, category: "Protein" },
+    { name: "Whey Protein Isolate", servingUnit: "1 scoop (30g)", calories: 115, protein: 25.0, carbs: 1.5, fat: 0.8, category: "Supplements" },
+    { name: "Peanut Butter (Natural)", servingUnit: "1 tbsp (16g)", calories: 95, protein: 4.0, carbs: 3.2, fat: 8.0, category: "Fats" },
+    { name: "Rolled Oats", servingUnit: "50g", calories: 190, protein: 6.5, carbs: 33.5, fat: 3.5, category: "Grains" },
+    { name: "Banana (Medium)", servingUnit: "1 piece (118g)", calories: 105, protein: 1.3, carbs: 27.0, fat: 0.4, category: "Fruits" },
+    { name: "Almonds (Raw)", servingUnit: "10 pieces (12g)", calories: 70, protein: 2.6, carbs: 2.6, fat: 6.0, category: "Fats" },
+];

@@ -78,7 +78,7 @@ export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
   const currentSlide = ATHLETE_SLIDES[slideIdx];
 
   return (
-    <section className="relative min-h-screen -top-18 w-full bg-[#110D0B] text-white overflow-hidden select-none flex flex-col justify-between pt-20 lg:pt-6 pb-0 px-6 md:px-14 lg:px-20">
+    <section id="home" className="relative min-h-screen -top-18 w-full bg-[#110D0B] text-white overflow-hidden select-none flex flex-col justify-between pt-20 lg:pt-6 pb-0 px-6 md:px-14 lg:px-20">
       {/* SUBTLE ORGANIC BACKGROUND CONTOUR LINES & MAP GRID */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06]"

@@ -9,8 +9,21 @@ export async function GET(req: Request) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { searchParams } = new URL(req.url);
-  const date = searchParams.get("date") || new Date().toISOString().split("T")[0];
+  const startDate = searchParams.get("startDate");
+  const endDate = searchParams.get("endDate");
 
+  // 7-Day Range Query for the Bar Chart
+  if (startDate && endDate) {
+    const logs = await DailyLog.find({
+      userId: session.userId,
+      date: { $gte: startDate, $lte: endDate },
+    }).lean();
+
+    return NextResponse.json({ logs });
+  }
+
+  // Single-Day Query
+  const date = searchParams.get("date") || new Date().toISOString().split("T")[0];
   const log = await DailyLog.findOne({ userId: session.userId, date });
   return NextResponse.json({ entries: log?.entries || [] });
 }

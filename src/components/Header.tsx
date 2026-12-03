@@ -24,10 +24,10 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-    { label: "Home", icon: Home, requiresAuth: false },
-    { label: "Activity", icon: Activity, requiresAuth: true },
-    { label: "Nutrition", icon: Utensils, requiresAuth: true },
-    { label: "Setting", icon: Settings, requiresAuth: true },
+    { label: "Home", icon: Home, requiresAuth: false, id: "home" },
+    { label: "Activity", icon: Activity, requiresAuth: false, id: "activity" },
+    { label: "Nutrition", icon: Utensils, requiresAuth: true, id: "nutrition" },
+    { label: "Orbit", icon: Settings, requiresAuth: true, id: "orbit" },
 ];
 
 export default function Header({ onOpenAuth }: HeaderProps) {
@@ -48,6 +48,17 @@ export default function Header({ onOpenAuth }: HeaderProps) {
         };
     }, [mobileMenuOpen]);
 
+    const scrollToSection = (item: (typeof NAV_ITEMS)[number]) => {
+        const section = document.getElementById(item.id);
+
+        if (section) {
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+        }
+    };
+
     const handleNavClick = (item: (typeof NAV_ITEMS)[number]) => {
         setActiveNav(item.label);
         setMobileMenuOpen(false);
@@ -57,16 +68,12 @@ export default function Header({ onOpenAuth }: HeaderProps) {
             return;
         }
 
-        if (user) {
-            router.push("/dashboard");
-        } else {
-            onOpenAuth("login");
-        }
+        scrollToSection(item);
     };
 
     return (
         <>
-            <header className="relative z-40 max-w-[1320px] bg-transparent w-full mx-auto flex items-center justify-between pt-6 px-6 md:px-14 lg:px-20">
+            <header className="relative z-40 bg-transparent w-full mx-auto flex items-center justify-between pt-6 px-6 md:px-16 lg:px-25">
                 {/* Brand Logo */}
                 <button
                     onClick={() => router.push("/")}
@@ -88,16 +95,23 @@ export default function Header({ onOpenAuth }: HeaderProps) {
                             <button
                                 key={item.label}
                                 onClick={() => handleNavClick(item)}
-                                className={`relative px-6 py-2.5 rounded-full text-xs font-medium transition-colors duration-300 ${isActive ? "text-white font-semibold" : "text-zinc-400 hover:text-white"
+                                className={`relative px-6 py-2.5 rounded-full text-xs font-medium transition-colors duration-300 ${isActive
+                                        ? "text-white font-semibold"
+                                        : "text-zinc-400 hover:text-white"
                                     }`}
                             >
                                 {isActive && (
                                     <motion.span
                                         layoutId="activeNavPill"
-                                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                                        transition={{
+                                            type: "spring",
+                                            stiffness: 380,
+                                            damping: 30,
+                                        }}
                                         className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FF5E1E] to-[#E64508] shadow-[0_4px_20px_rgba(255,87,25,0.45)]"
                                     />
                                 )}
+
                                 <span className="relative z-10">{item.label}</span>
                             </button>
                         );
@@ -107,13 +121,13 @@ export default function Header({ onOpenAuth }: HeaderProps) {
                 {/* Right Utility Controls */}
                 <div className="flex items-center gap-2.5 sm:gap-3">
                     {/* Notification Bell (Desktop) */}
-                    <button
+                    {/* <button
                         onClick={() => (user ? router.push("/dashboard") : onOpenAuth("login"))}
                         className="hidden sm:flex relative w-11 h-11 rounded-full bg-[#191412] border border-white/[0.06] items-center justify-center text-zinc-300 hover:border-[#FF5719]/40 hover:text-white transition"
                     >
                         <Bell className="w-4 h-4" />
                         <span className="absolute top-2.5 right-3 w-2 h-2 rounded-full bg-[#FF451A] ring-2 ring-[#191412]" />
-                    </button>
+                    </button> */}
 
                     {/* Auth-Aware Action Cluster */}
                     {!loading && user ? (
@@ -141,15 +155,24 @@ export default function Header({ onOpenAuth }: HeaderProps) {
                             </button>
                         </>
                     ) : (
+                        // <button
+                        //     onClick={() => onOpenAuth("login")}
+                        //     className="hidden sm:flex relative w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-[#FF5719] to-zinc-700 hover:scale-105 transition-transform"
+                        // >
+                        //     <img
+                        //         src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+                        //         alt="Sign In"
+                        //         className="w-full h-full object-cover rounded-full grayscale"
+                        //     />
+                        //     <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FF5719] border-2 border-[#110D0B] flex items-center justify-center">
+                        //         <Zap className="w-2.5 h-2.5 text-white fill-white" />
+                        //     </span>
+                        // </button>
                         <button
                             onClick={() => onOpenAuth("login")}
-                            className="hidden sm:flex relative w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-[#FF5719] to-zinc-700 hover:scale-105 transition-transform"
+                            className="hidden sm:flex text-zinc-200 relative px-4 py-2 rounded-lg p-0.5 border border-[#ff561947] hover:scale-105 transition-transform"
                         >
-                            <img
-                                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-                                alt="Sign In"
-                                className="w-full h-full object-cover rounded-full grayscale"
-                            />
+                           Get Started
                             <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FF5719] border-2 border-[#110D0B] flex items-center justify-center">
                                 <Zap className="w-2.5 h-2.5 text-white fill-white" />
                             </span>
@@ -231,8 +254,8 @@ export default function Header({ onOpenAuth }: HeaderProps) {
                                                 whileTap={{ scale: 0.98 }}
                                                 onClick={() => handleNavClick(item)}
                                                 className={`group relative w-full flex items-center justify-between px-4 py-1 rounded-2xl transition-all duration-300 ${isActive
-                                                        ? " text-[#FF5E1E]"
-                                                        : "  text-zinc-500 hover:text-white hover:border-[#FF5719]/40 hover:bg-[#FF5719]/10"
+                                                    ? " text-[#FF5E1E]"
+                                                    : "  text-zinc-500 hover:text-white hover:border-[#FF5719]/40 hover:bg-[#FF5719]/10"
                                                     }`}
                                             >
                                                 <div className="flex items-center gap-3.5">

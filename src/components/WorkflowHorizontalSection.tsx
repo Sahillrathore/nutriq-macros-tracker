@@ -111,6 +111,7 @@ export default function WorkflowHorizontalSection() {
   return (
     <section
       ref={sectionRef}
+      id="nutrition"
       className="relative h-screen w-full bg-[#090706] text-white overflow-hidden flex flex-col justify-center border-y border-white/[0.06] select-none"
     >
       {/* Subtle Vertical Architectural Grid Lines */}

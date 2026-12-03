@@ -51,6 +51,7 @@ export default function MarqueeStatementSection() {
   return (
     <section
       ref={containerRef}
+      id="activity"
       className="relative w-full bg-[#090706] text-white overflow-hidden select-none border-y border-white/[0.06]"
     >
       {/* Subtle Vertical Grid Lines (Matching reference texture) */}

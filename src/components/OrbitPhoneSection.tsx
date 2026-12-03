@@ -147,7 +147,7 @@ export default function OrbitPhoneSection({ onOpenAuth }: OrbitPhoneSectionProps
   }, []);
 
   return (
-    <section className="relative min-h-screen w-full bg-[#080605] text-white overflow-hidden py-24 sm:py-32 px-6 md:px-14 lg:px-20 flex items-center select-none">
+    <section id="orbit" className="relative min-h-screen w-full bg-[#080605] text-white overflow-hidden py-24 sm:py-32 px-6 md:px-14 lg:px-20 flex items-center select-none">
       {/* Ambient Stage Backlights */}
       <div className="absolute top-[15%] right-[14%] w-[520px] h-[520px] rounded-full bg-[#FF5A1F]/16 blur-[150px] pointer-events-none" />
       <div className="absolute bottom-[1%] right-[8%] lg:right-[15%] w-[560px] h-[200px] rounded-full bg-gradient-to-t from-[#FF5A1F]/40 via-[#FF5A1F]/14 to-transparent blur-2xl pointer-events-none" />
